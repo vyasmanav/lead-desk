@@ -1,0 +1,8 @@
+{
+  "event_id": "case-1",
+  "source": "website",
+  "payload": {
+    "message": "Founder here. Need a crm. Budget $8000. Launch next week. Company=Orchid. Based in Pune",
+    "email": "buyer1@example.test"
+  }
+}
