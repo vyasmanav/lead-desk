@@ -3,3 +3,4 @@ __pycache__/
 *.sqlite*
 .env
 .ruff_cache/
+pending-events/

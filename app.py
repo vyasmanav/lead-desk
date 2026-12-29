@@ -7,7 +7,8 @@ import uuid
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlsplit
-from desk import db, process, MODE
+from desk import db, MODE
+from recovery import receive
 
 DB = os.getenv("LEAD_DB", "leads.sqlite")
 
@@ -99,13 +100,14 @@ class Handler(BaseHTTPRequestHandler):
         if self.path not in ("/webhook", "/intake", "/review"):
             self.send_error(404)
             return
-        c = db(DB)
+        c = None
         try:
             size = int(self.headers.get("Content-Length", "0"))
             if not 0 < size <= 65536:
                 raise ValueError()
             raw = self.rfile.read(size)
             if self.path == "/review":
+                c = db(DB)
                 form = parse_qs(raw.decode())
                 lead = int(form["lead"][0])
                 if not accept_handover(c, lead, form["outcome"][0]):
@@ -133,7 +135,7 @@ class Handler(BaseHTTPRequestHandler):
                 ):
                     raise ValueError()
                 event.pop("fault", None)
-            lead = process(c, event)
+            lead = receive(DB, event)
             if lead is None:
                 self.send_error(422, "Event queued")
                 return
@@ -149,7 +151,8 @@ class Handler(BaseHTTPRequestHandler):
         except (KeyError, ValueError, TypeError):
             self.send_error(400, "Invalid event")
         finally:
-            c.close()
+            if c is not None:
+                c.close()
 
     def log_message(self, *args):
         pass

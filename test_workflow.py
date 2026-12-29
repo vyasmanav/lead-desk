@@ -130,6 +130,32 @@ class WorkflowTest(unittest.TestCase):
         self.assertEqual(self.count("leads"), 1)
         self.assertEqual(self.count("messages"), 1)
 
+    def test_database_outage_recovery(self):
+        import tempfile
+        from pathlib import Path
+        import sqlite3
+        from recovery import receive, retry, queue_dir
+
+        with tempfile.TemporaryDirectory(dir=BASE) as tmp:
+            path = Path(tmp) / "crm.sqlite"
+            with (
+                patch(
+                    "recovery.db", side_effect=sqlite3.OperationalError("unavailable")
+                ),
+                patch("recovery.time.sleep"),
+            ):
+                self.assertIsNone(receive(path, self.event))
+            self.assertEqual(len(list(queue_dir(path).glob("*.json"))), 1)
+            self.assertEqual(retry(path), 1)
+            self.assertEqual(retry(path), 0)
+            conn = db(path)
+            try:
+                self.assertEqual(
+                    conn.execute("SELECT COUNT(*) FROM messages").fetchone()[0], 1
+                )
+            finally:
+                conn.close()
+
     def test_clarification_reply(self):
         self.go("first", "Need a crm")
         self.go("second", "Budget $5000. Next week.")
