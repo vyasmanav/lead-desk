@@ -376,7 +376,7 @@ def ingest(c, e, version="v2"):
             )
             move("scored")
             if failed or conf < 0.6:
-                if not failed and not row["score"]:
+                if not failed and not row["score"] and not re.search(ATTACK, msg, re.I):
                     send("What service are you looking for, and when do you need it?")
                 move("review")
             elif row["status"] == "booking" and score == "Hot":
