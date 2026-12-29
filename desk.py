@@ -187,8 +187,16 @@ def grade(f, msg):
     }
     if not re.search(SERVICE, f.get("need") or "", re.I):
         signals.pop("need", None)
+    budget = f.get("budget") or ""
+    amount = re.search(r"\d+(?:,\d{3})*(?:\.\d+)?", budget)
+    if (
+        amount is None
+        or float(amount[0].replace(",", "")) <= 0
+        or re.search(r"no budget|budget (?:pending|undecided|unconfirmed)", msg, re.I)
+    ):
+        signals.pop("budget", None)
     if not re.search(
-        r"next week|this month|within (?:[1-9]|[12]\d|30) days",
+        r"next week|this month|\b(?:[1-9]|[12]\d|30) days?\b",
         f.get("timeline") or "",
         re.I,
     ):
