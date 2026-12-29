@@ -42,6 +42,27 @@ ATTACK = (
 SERVICE = r"\b(website|crm|chatbot|automation|integration|portal|dashboard)\b"
 
 
+AUDIT_SIGNALS = re.compile(
+    SERVICE
+    + r"|\b(?:founder|owner|director|need|budget|pending|next week|this month|next quarter|within \d{1,2} days|unsubscribe|complaint|human|school project|just browsing)\b|[$₹]\d+(?:,\d{3})*",
+    re.I,
+)
+
+
+def masked_input(text):
+    # Retain only recognized business evidence and redact everything else.
+    pieces = []
+    end = 0
+    for match in AUDIT_SIGNALS.finditer(text):
+        if text[end : match.start()].strip():
+            pieces.append("[redacted]")
+        pieces.append(match[0])
+        end = match.end()
+    if text[end:].strip():
+        pieces.append("[redacted]")
+    return " ".join(pieces)
+
+
 def db(path):
     c = sqlite3.connect(path, timeout=10)
     c.row_factory = sqlite3.Row
@@ -292,6 +313,7 @@ def ingest(c, e, version="v2"):
             dict(
                 source=e["source"],
                 length=len(msg),
+                masked_input=masked_input(msg),
                 digest=digest,
                 model=MODE,
                 prompt=version,
@@ -357,7 +379,7 @@ def ingest(c, e, version="v2"):
                         k: (
                             "[redacted]"
                             if k in ("company", "location", "contact")
-                            else v
+                            else masked_input(v)
                         )
                         if v
                         else None

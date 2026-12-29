@@ -5,6 +5,7 @@ import json
 import os
 import uuid
 import time
+import sqlite3
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlsplit
 from desk import db, MODE
@@ -86,7 +87,11 @@ class Handler(BaseHTTPRequestHandler):
         if route.path != "/":
             self.send_error(404)
             return
-        c = db(DB)
+        try:
+            c = db(DB)
+        except sqlite3.Error:
+            self.send_error(503, "CRM temporarily unavailable")
+            return
         try:
             body = dashboard(c, parse_qs(route.query).get("lead", [None])[0]).encode()
             self.send_response(200)
@@ -167,11 +172,15 @@ class ConsoleServer(ThreadingHTTPServer):
 
         if time.monotonic() - self.last_sweep >= 60:
             self.last_sweep = time.monotonic()
-            c = db(DB)
             try:
-                sweep(c)
-            finally:
-                c.close()
+                c = db(DB)
+                try:
+                    sweep(c)
+                finally:
+                    c.close()
+            except sqlite3.Error:
+                # Intake remains available through the independent recovery queue.
+                return
 
 
 if __name__ == "__main__":

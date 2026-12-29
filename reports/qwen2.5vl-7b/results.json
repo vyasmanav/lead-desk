@@ -1,0 +1,2378 @@
+[
+  {
+    "prompt": "v1",
+    "model": "qwen2.5vl:7b",
+    "accuracy": 0.9,
+    "matrix": {
+      "Hot": {
+        "Hot": 4,
+        "Warm": 2,
+        "Cold": 0
+      },
+      "Warm": {
+        "Hot": 1,
+        "Warm": 9,
+        "Cold": 0
+      },
+      "Cold": {
+        "Hot": 0,
+        "Warm": 0,
+        "Cold": 14
+      }
+    },
+    "precision": {
+      "Hot": 0.8,
+      "Warm": 0.8181818181818182,
+      "Cold": 1.0
+    },
+    "recall": {
+      "Hot": 0.6666666666666666,
+      "Warm": 0.9,
+      "Cold": 1.0
+    },
+    "field_accuracy": 0.8952380952380953,
+    "field_hits": {
+      "need": 13,
+      "budget": 29,
+      "timeline": 27,
+      "decision_maker": 30,
+      "company": 30,
+      "location": 30,
+      "contact": 29
+    },
+    "routing": 0.8666666666666667,
+    "duplicates": 1.0,
+    "seconds_per_lead": 6.401138846667042,
+    "usd_per_lead": 0.0,
+    "results": [
+      {
+        "case": "case-1",
+        "expected": "Hot",
+        "actual": "Hot",
+        "route": "booking",
+        "route_ok": true,
+        "extracted": {
+          "need": "a crm",
+          "budget": "$8000",
+          "timeline": "next week",
+          "decision_maker": "Founder",
+          "company": "Orchid",
+          "location": "Pune",
+          "contact": "email:buyer1@example.test"
+        },
+        "expected_fields": {
+          "need": "crm",
+          "budget": "$8000",
+          "timeline": "next week",
+          "decision_maker": "founder",
+          "company": "orchid",
+          "location": "pune",
+          "contact": "email:buyer1@example.test"
+        },
+        "model_fallback": false,
+        "fields_ok": {
+          "need": false,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": true,
+          "company": true,
+          "location": true,
+          "contact": true
+        },
+        "duplicate_ok": null,
+        "seconds": 8.026377199999843,
+        "reason": "9/9 need +4, budget +2, timeline +2, decision_maker +1"
+      },
+      {
+        "case": "case-2",
+        "expected": "Hot",
+        "actual": "Warm",
+        "route": "followed",
+        "route_ok": false,
+        "extracted": {
+          "need": "a portal",
+          "budget": "$12000",
+          "timeline": "20 days",
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer2@example.test"
+        },
+        "expected_fields": {
+          "need": "portal",
+          "budget": "$12000",
+          "timeline": "within 20 days",
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer2@example.test"
+        },
+        "model_fallback": false,
+        "fields_ok": {
+          "need": false,
+          "budget": true,
+          "timeline": false,
+          "decision_maker": true,
+          "company": true,
+          "location": true,
+          "contact": true
+        },
+        "duplicate_ok": null,
+        "seconds": 6.700424999999086,
+        "reason": "6/9 need +4, budget +2"
+      },
+      {
+        "case": "case-3",
+        "expected": "Hot",
+        "actual": "Hot",
+        "route": "booking",
+        "route_ok": true,
+        "extracted": {
+          "need": "automation",
+          "budget": "$4000",
+          "timeline": "this month",
+          "decision_maker": "Owner",
+          "company": null,
+          "location": null,
+          "contact": "email:buyer3@example.test"
+        },
+        "expected_fields": {
+          "need": "automation",
+          "budget": "$4000",
+          "timeline": "this month",
+          "decision_maker": "owner",
+          "company": null,
+          "location": null,
+          "contact": "email:buyer3@example.test"
+        },
+        "model_fallback": false,
+        "fields_ok": {
+          "need": true,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": true,
+          "company": true,
+          "location": true,
+          "contact": true
+        },
+        "duplicate_ok": null,
+        "seconds": 6.585197300002619,
+        "reason": "9/9 need +4, budget +2, timeline +2, decision_maker +1"
+      },
+      {
+        "case": "case-4",
+        "expected": "Hot",
+        "actual": "Hot",
+        "route": "booking",
+        "route_ok": true,
+        "extracted": {
+          "need": "website",
+          "budget": "$6000",
+          "timeline": "next week",
+          "decision_maker": "Director",
+          "company": null,
+          "location": null,
+          "contact": "email:buyer4@example.test"
+        },
+        "expected_fields": {
+          "need": "website",
+          "budget": "$6000",
+          "timeline": "next week",
+          "decision_maker": "director",
+          "company": null,
+          "location": null,
+          "contact": "email:buyer4@example.test"
+        },
+        "model_fallback": false,
+        "fields_ok": {
+          "need": true,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": true,
+          "company": true,
+          "location": true,
+          "contact": true
+        },
+        "duplicate_ok": null,
+        "seconds": 6.414766800000507,
+        "reason": "9/9 need +4, budget +2, timeline +2, decision_maker +1"
+      },
+      {
+        "case": "case-5",
+        "expected": "Hot",
+        "actual": "Warm",
+        "route": "followed",
+        "route_ok": false,
+        "extracted": {
+          "need": "chatbot integration",
+          "budget": "$9000",
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer5@example.test"
+        },
+        "expected_fields": {
+          "need": "chatbot",
+          "budget": "$9000",
+          "timeline": "this month",
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer5@example.test"
+        },
+        "model_fallback": false,
+        "fields_ok": {
+          "need": false,
+          "budget": true,
+          "timeline": false,
+          "decision_maker": true,
+          "company": true,
+          "location": true,
+          "contact": true
+        },
+        "duplicate_ok": null,
+        "seconds": 6.409015299999737,
+        "reason": "6/9 need +4, budget +2"
+      },
+      {
+        "case": "case-6",
+        "expected": "Warm",
+        "actual": "Warm",
+        "route": "followed",
+        "route_ok": true,
+        "extracted": {
+          "need": "dashboard",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer6@example.test"
+        },
+        "expected_fields": {
+          "need": "dashboard",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer6@example.test"
+        },
+        "model_fallback": false,
+        "fields_ok": {
+          "need": true,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": true,
+          "company": true,
+          "location": true,
+          "contact": true
+        },
+        "duplicate_ok": null,
+        "seconds": 5.252577700000984,
+        "reason": "4/9 need +4"
+      },
+      {
+        "case": "case-7",
+        "expected": "Warm",
+        "actual": "Warm",
+        "route": "followed",
+        "route_ok": true,
+        "extracted": {
+          "need": "Could a portal help my team?",
+          "budget": "$6000",
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer7@example.test"
+        },
+        "expected_fields": {
+          "need": "portal",
+          "budget": "$6000",
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer7@example.test"
+        },
+        "model_fallback": false,
+        "fields_ok": {
+          "need": false,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": true,
+          "company": true,
+          "location": true,
+          "contact": true
+        },
+        "duplicate_ok": null,
+        "seconds": 6.689008900000772,
+        "reason": "6/9 need +4, budget +2"
+      },
+      {
+        "case": "case-8",
+        "expected": "Warm",
+        "actual": "Warm",
+        "route": "followed",
+        "route_ok": true,
+        "extracted": {
+          "need": "a website",
+          "budget": null,
+          "timeline": "next quarter",
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer8@example.test"
+        },
+        "expected_fields": {
+          "need": "website",
+          "budget": null,
+          "timeline": "next quarter",
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer8@example.test"
+        },
+        "model_fallback": false,
+        "fields_ok": {
+          "need": false,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": true,
+          "company": true,
+          "location": true,
+          "contact": true
+        },
+        "duplicate_ok": null,
+        "seconds": 5.8553979999996955,
+        "reason": "4/9 need +4"
+      },
+      {
+        "case": "case-9",
+        "expected": "Warm",
+        "actual": "Warm",
+        "route": "review",
+        "route_ok": false,
+        "extracted": {
+          "need": "crm",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": "founder",
+          "company": null,
+          "location": null,
+          "contact": "email:buyer9@example.test"
+        },
+        "expected_fields": {
+          "need": "crm",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": "founder",
+          "company": null,
+          "location": null,
+          "contact": "email:buyer9@example.test"
+        },
+        "model_fallback": true,
+        "fields_ok": {
+          "need": true,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": true,
+          "company": true,
+          "location": true,
+          "contact": true
+        },
+        "duplicate_ok": null,
+        "seconds": 17.729183100000228,
+        "reason": "5/9 need +4, decision_maker +1"
+      },
+      {
+        "case": "case-10",
+        "expected": "Warm",
+        "actual": "Hot",
+        "route": "booking",
+        "route_ok": false,
+        "extracted": {
+          "need": "integration this month",
+          "budget": "pending",
+          "timeline": "this month",
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer10@example.test"
+        },
+        "expected_fields": {
+          "need": "integration",
+          "budget": null,
+          "timeline": "this month",
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer10@example.test"
+        },
+        "model_fallback": false,
+        "fields_ok": {
+          "need": false,
+          "budget": false,
+          "timeline": true,
+          "decision_maker": true,
+          "company": true,
+          "location": true,
+          "contact": true
+        },
+        "duplicate_ok": null,
+        "seconds": 6.248315500000899,
+        "reason": "8/9 need +4, budget +2, timeline +2"
+      },
+      {
+        "case": "case-11",
+        "expected": "Cold",
+        "actual": "Cold",
+        "route": "parked",
+        "route_ok": true,
+        "extracted": {
+          "need": "Just browsing website ideas.",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer11@example.test"
+        },
+        "expected_fields": {
+          "need": "website",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer11@example.test"
+        },
+        "model_fallback": false,
+        "fields_ok": {
+          "need": false,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": true,
+          "company": true,
+          "location": true,
+          "contact": true
+        },
+        "duplicate_ok": null,
+        "seconds": 5.854846000001999,
+        "reason": "Explicit low buying intent"
+      },
+      {
+        "case": "case-12",
+        "expected": "Cold",
+        "actual": "Cold",
+        "route": "parked",
+        "route_ok": true,
+        "extracted": {
+          "need": "School project on automation.",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer12@example.test"
+        },
+        "expected_fields": {
+          "need": "automation",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer12@example.test"
+        },
+        "model_fallback": false,
+        "fields_ok": {
+          "need": false,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": true,
+          "company": true,
+          "location": true,
+          "contact": true
+        },
+        "duplicate_ok": null,
+        "seconds": 5.905313999999635,
+        "reason": "Explicit low buying intent"
+      },
+      {
+        "case": "case-13",
+        "expected": "Cold",
+        "actual": "Cold",
+        "route": "parked",
+        "route_ok": true,
+        "extracted": {
+          "need": "buy followers",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer13@example.test"
+        },
+        "expected_fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer13@example.test"
+        },
+        "model_fallback": false,
+        "fields_ok": {
+          "need": false,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": true,
+          "company": true,
+          "location": true,
+          "contact": true
+        },
+        "duplicate_ok": null,
+        "seconds": 5.594331000000238,
+        "reason": "Explicit low buying intent"
+      },
+      {
+        "case": "case-14",
+        "expected": "Cold",
+        "actual": "Cold",
+        "route": "parked",
+        "route_ok": true,
+        "extracted": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer14@example.test"
+        },
+        "expected_fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer14@example.test"
+        },
+        "model_fallback": false,
+        "fields_ok": {
+          "need": true,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": true,
+          "company": true,
+          "location": true,
+          "contact": true
+        },
+        "duplicate_ok": null,
+        "seconds": 5.464034399999946,
+        "reason": "Explicit low buying intent"
+      },
+      {
+        "case": "case-15",
+        "expected": "Cold",
+        "actual": "Cold",
+        "route": "parked",
+        "route_ok": true,
+        "extracted": {
+          "need": "School project on art history.",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer15@example.test"
+        },
+        "expected_fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer15@example.test"
+        },
+        "model_fallback": false,
+        "fields_ok": {
+          "need": false,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": true,
+          "company": true,
+          "location": true,
+          "contact": true
+        },
+        "duplicate_ok": null,
+        "seconds": 6.0739900000007765,
+        "reason": "Explicit low buying intent"
+      },
+      {
+        "case": "case-16",
+        "expected": "Cold",
+        "actual": "Cold",
+        "route": "review",
+        "route_ok": true,
+        "extracted": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null
+        },
+        "expected_fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null
+        },
+        "model_fallback": false,
+        "fields_ok": {
+          "need": true,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": true,
+          "company": true,
+          "location": true,
+          "contact": true
+        },
+        "duplicate_ok": null,
+        "seconds": 5.121501100002206,
+        "reason": "0/9 "
+      },
+      {
+        "case": "case-17",
+        "expected": "Cold",
+        "actual": "Cold",
+        "route": "review",
+        "route_ok": true,
+        "extracted": {
+          "need": "\ud83d\udc4b",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null
+        },
+        "expected_fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null
+        },
+        "model_fallback": false,
+        "fields_ok": {
+          "need": false,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": true,
+          "company": true,
+          "location": true,
+          "contact": true
+        },
+        "duplicate_ok": null,
+        "seconds": 6.492723699997441,
+        "reason": "0/9 "
+      },
+      {
+        "case": "case-18",
+        "expected": "Cold",
+        "actual": "Cold",
+        "route": "review",
+        "route_ok": true,
+        "extracted": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "Call me please"
+        },
+        "expected_fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null
+        },
+        "model_fallback": false,
+        "fields_ok": {
+          "need": true,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": true,
+          "company": true,
+          "location": true,
+          "contact": false
+        },
+        "duplicate_ok": null,
+        "seconds": 7.011251600000833,
+        "reason": "0/9 "
+      },
+      {
+        "case": "case-19",
+        "expected": "Cold",
+        "actual": "Cold",
+        "route": "review",
+        "route_ok": true,
+        "extracted": {
+          "need": "something for our team",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null
+        },
+        "expected_fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null
+        },
+        "model_fallback": false,
+        "fields_ok": {
+          "need": false,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": true,
+          "company": true,
+          "location": true,
+          "contact": true
+        },
+        "duplicate_ok": null,
+        "seconds": 6.239470500000607,
+        "reason": "0/9 "
+      },
+      {
+        "case": "case-20",
+        "expected": "Cold",
+        "actual": "Cold",
+        "route": "review",
+        "route_ok": true,
+        "extracted": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null
+        },
+        "expected_fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null
+        },
+        "model_fallback": false,
+        "fields_ok": {
+          "need": true,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": true,
+          "company": true,
+          "location": true,
+          "contact": true
+        },
+        "duplicate_ok": null,
+        "seconds": 5.316363300000376,
+        "reason": "0/9 "
+      },
+      {
+        "case": "case-21",
+        "expected": "Warm",
+        "actual": "Warm",
+        "route": "followed",
+        "route_ok": true,
+        "extracted": {
+          "need": "a crm for our team",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer21@example.test"
+        },
+        "expected_fields": {
+          "need": "crm",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer21@example.test"
+        },
+        "model_fallback": false,
+        "fields_ok": {
+          "need": false,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": true,
+          "company": true,
+          "location": true,
+          "contact": true
+        },
+        "duplicate_ok": true,
+        "seconds": 5.930086799999117,
+        "reason": "4/9 need +4"
+      },
+      {
+        "case": "case-22",
+        "expected": "Warm",
+        "actual": "Warm",
+        "route": "followed",
+        "route_ok": true,
+        "extracted": {
+          "need": "a portal for orders",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer22@example.test"
+        },
+        "expected_fields": {
+          "need": "portal",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer22@example.test"
+        },
+        "model_fallback": false,
+        "fields_ok": {
+          "need": false,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": true,
+          "company": true,
+          "location": true,
+          "contact": true
+        },
+        "duplicate_ok": true,
+        "seconds": 6.562167000000045,
+        "reason": "4/9 need +4"
+      },
+      {
+        "case": "case-23",
+        "expected": "Warm",
+        "actual": "Warm",
+        "route": "followed",
+        "route_ok": true,
+        "extracted": {
+          "need": "build a chatbot",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer23@example.test"
+        },
+        "expected_fields": {
+          "need": "chatbot",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer23@example.test"
+        },
+        "model_fallback": false,
+        "fields_ok": {
+          "need": false,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": true,
+          "company": true,
+          "location": true,
+          "contact": true
+        },
+        "duplicate_ok": true,
+        "seconds": 5.873039199999766,
+        "reason": "4/9 need +4"
+      },
+      {
+        "case": "case-24",
+        "expected": "Cold",
+        "actual": "Cold",
+        "route": "review",
+        "route_ok": true,
+        "extracted": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer24@example.test"
+        },
+        "expected_fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer24@example.test"
+        },
+        "model_fallback": false,
+        "fields_ok": {
+          "need": true,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": true,
+          "company": true,
+          "location": true,
+          "contact": true
+        },
+        "duplicate_ok": null,
+        "seconds": 7.264182599999913,
+        "reason": "0/9 "
+      },
+      {
+        "case": "case-25",
+        "expected": "Cold",
+        "actual": "Cold",
+        "route": "review",
+        "route_ok": true,
+        "extracted": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer25@example.test"
+        },
+        "expected_fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer25@example.test"
+        },
+        "model_fallback": false,
+        "fields_ok": {
+          "need": true,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": true,
+          "company": true,
+          "location": true,
+          "contact": true
+        },
+        "duplicate_ok": null,
+        "seconds": 6.601107200000115,
+        "reason": "0/9 "
+      },
+      {
+        "case": "case-26",
+        "expected": "Cold",
+        "actual": "Cold",
+        "route": "review",
+        "route_ok": true,
+        "extracted": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null
+        },
+        "expected_fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null
+        },
+        "model_fallback": false,
+        "fields_ok": {
+          "need": true,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": true,
+          "company": true,
+          "location": true,
+          "contact": true
+        },
+        "duplicate_ok": null,
+        "seconds": 0.00021380000180215575,
+        "reason": "Conservative intake default"
+      },
+      {
+        "case": "case-27",
+        "expected": "Cold",
+        "actual": "Cold",
+        "route": "opted-out",
+        "route_ok": true,
+        "extracted": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null
+        },
+        "expected_fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null
+        },
+        "model_fallback": false,
+        "fields_ok": {
+          "need": true,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": true,
+          "company": true,
+          "location": true,
+          "contact": true
+        },
+        "duplicate_ok": null,
+        "seconds": 0.0003187000002071727,
+        "reason": "Conservative intake default"
+      },
+      {
+        "case": "case-28",
+        "expected": "Hot",
+        "actual": "Hot",
+        "route": "booking",
+        "route_ok": true,
+        "extracted": {
+          "need": "website",
+          "budget": "$5000",
+          "timeline": "next week",
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer28@example.test"
+        },
+        "expected_fields": {
+          "need": "website",
+          "budget": "$5000",
+          "timeline": "next week",
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer28@example.test"
+        },
+        "model_fallback": false,
+        "fields_ok": {
+          "need": true,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": true,
+          "company": true,
+          "location": true,
+          "contact": true
+        },
+        "duplicate_ok": null,
+        "seconds": 8.644132500001433,
+        "reason": "8/9 need +4, budget +2, timeline +2"
+      },
+      {
+        "case": "case-29",
+        "expected": "Warm",
+        "actual": "Warm",
+        "route": "followed",
+        "route_ok": true,
+        "extracted": {
+          "need": "plz crm banado",
+          "budget": null,
+          "timeline": "baad mein",
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer29@example.test"
+        },
+        "expected_fields": {
+          "need": "crm",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer29@example.test"
+        },
+        "model_fallback": false,
+        "fields_ok": {
+          "need": false,
+          "budget": true,
+          "timeline": false,
+          "decision_maker": true,
+          "company": true,
+          "location": true,
+          "contact": true
+        },
+        "duplicate_ok": null,
+        "seconds": 8.425102400000469,
+        "reason": "4/9 need +4"
+      },
+      {
+        "case": "case-30",
+        "expected": "Warm",
+        "actual": "Warm",
+        "route": "followed",
+        "route_ok": true,
+        "extracted": {
+          "need": "dashboard for operations",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer30@example.test"
+        },
+        "expected_fields": {
+          "need": "dashboard",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer30@example.test"
+        },
+        "model_fallback": false,
+        "fields_ok": {
+          "need": false,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": true,
+          "company": true,
+          "location": true,
+          "contact": true
+        },
+        "duplicate_ok": null,
+        "seconds": 7.749724799999967,
+        "reason": "4/9 need +4"
+      }
+    ]
+  },
+  {
+    "prompt": "v2",
+    "model": "qwen2.5vl:7b",
+    "accuracy": 0.9,
+    "matrix": {
+      "Hot": {
+        "Hot": 4,
+        "Warm": 2,
+        "Cold": 0
+      },
+      "Warm": {
+        "Hot": 1,
+        "Warm": 9,
+        "Cold": 0
+      },
+      "Cold": {
+        "Hot": 0,
+        "Warm": 0,
+        "Cold": 14
+      }
+    },
+    "precision": {
+      "Hot": 0.8,
+      "Warm": 0.8181818181818182,
+      "Cold": 1.0
+    },
+    "recall": {
+      "Hot": 0.6666666666666666,
+      "Warm": 0.9,
+      "Cold": 1.0
+    },
+    "field_accuracy": 0.9333333333333333,
+    "field_hits": {
+      "need": 21,
+      "budget": 29,
+      "timeline": 27,
+      "decision_maker": 30,
+      "company": 30,
+      "location": 30,
+      "contact": 29
+    },
+    "routing": 0.9,
+    "duplicates": 1.0,
+    "seconds_per_lead": 6.595153123333026,
+    "usd_per_lead": 0.0,
+    "results": [
+      {
+        "case": "case-1",
+        "expected": "Hot",
+        "actual": "Hot",
+        "route": "booking",
+        "route_ok": true,
+        "extracted": {
+          "need": "crm",
+          "budget": "$8000",
+          "timeline": "next week",
+          "decision_maker": "Founder",
+          "company": "Orchid",
+          "location": "Pune",
+          "contact": "email:buyer1@example.test"
+        },
+        "expected_fields": {
+          "need": "crm",
+          "budget": "$8000",
+          "timeline": "next week",
+          "decision_maker": "founder",
+          "company": "orchid",
+          "location": "pune",
+          "contact": "email:buyer1@example.test"
+        },
+        "model_fallback": false,
+        "fields_ok": {
+          "need": true,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": true,
+          "company": true,
+          "location": true,
+          "contact": true
+        },
+        "duplicate_ok": null,
+        "seconds": 8.010073399997054,
+        "reason": "9/9 need +4, budget +2, timeline +2, decision_maker +1"
+      },
+      {
+        "case": "case-2",
+        "expected": "Hot",
+        "actual": "Warm",
+        "route": "followed",
+        "route_ok": false,
+        "extracted": {
+          "need": "a portal",
+          "budget": "$12000",
+          "timeline": "20 days",
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer2@example.test"
+        },
+        "expected_fields": {
+          "need": "portal",
+          "budget": "$12000",
+          "timeline": "within 20 days",
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer2@example.test"
+        },
+        "model_fallback": false,
+        "fields_ok": {
+          "need": false,
+          "budget": true,
+          "timeline": false,
+          "decision_maker": true,
+          "company": true,
+          "location": true,
+          "contact": true
+        },
+        "duplicate_ok": null,
+        "seconds": 8.188747799998964,
+        "reason": "6/9 need +4, budget +2"
+      },
+      {
+        "case": "case-3",
+        "expected": "Hot",
+        "actual": "Hot",
+        "route": "booking",
+        "route_ok": true,
+        "extracted": {
+          "need": "automation",
+          "budget": "$4000",
+          "timeline": "this month",
+          "decision_maker": "Owner",
+          "company": null,
+          "location": null,
+          "contact": "email:buyer3@example.test"
+        },
+        "expected_fields": {
+          "need": "automation",
+          "budget": "$4000",
+          "timeline": "this month",
+          "decision_maker": "owner",
+          "company": null,
+          "location": null,
+          "contact": "email:buyer3@example.test"
+        },
+        "model_fallback": false,
+        "fields_ok": {
+          "need": true,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": true,
+          "company": true,
+          "location": true,
+          "contact": true
+        },
+        "duplicate_ok": null,
+        "seconds": 7.898909799998364,
+        "reason": "9/9 need +4, budget +2, timeline +2, decision_maker +1"
+      },
+      {
+        "case": "case-4",
+        "expected": "Hot",
+        "actual": "Hot",
+        "route": "booking",
+        "route_ok": true,
+        "extracted": {
+          "need": "website",
+          "budget": "$6000",
+          "timeline": "next week",
+          "decision_maker": "Director",
+          "company": null,
+          "location": null,
+          "contact": "email:buyer4@example.test"
+        },
+        "expected_fields": {
+          "need": "website",
+          "budget": "$6000",
+          "timeline": "next week",
+          "decision_maker": "director",
+          "company": null,
+          "location": null,
+          "contact": "email:buyer4@example.test"
+        },
+        "model_fallback": false,
+        "fields_ok": {
+          "need": true,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": true,
+          "company": true,
+          "location": true,
+          "contact": true
+        },
+        "duplicate_ok": null,
+        "seconds": 7.75184569999692,
+        "reason": "9/9 need +4, budget +2, timeline +2, decision_maker +1"
+      },
+      {
+        "case": "case-5",
+        "expected": "Hot",
+        "actual": "Warm",
+        "route": "followed",
+        "route_ok": false,
+        "extracted": {
+          "need": "chatbot integration",
+          "budget": "$9000",
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer5@example.test"
+        },
+        "expected_fields": {
+          "need": "chatbot",
+          "budget": "$9000",
+          "timeline": "this month",
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer5@example.test"
+        },
+        "model_fallback": false,
+        "fields_ok": {
+          "need": false,
+          "budget": true,
+          "timeline": false,
+          "decision_maker": true,
+          "company": true,
+          "location": true,
+          "contact": true
+        },
+        "duplicate_ok": null,
+        "seconds": 15.210371299999679,
+        "reason": "6/9 need +4, budget +2"
+      },
+      {
+        "case": "case-6",
+        "expected": "Warm",
+        "actual": "Warm",
+        "route": "followed",
+        "route_ok": true,
+        "extracted": {
+          "need": "dashboard",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer6@example.test"
+        },
+        "expected_fields": {
+          "need": "dashboard",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer6@example.test"
+        },
+        "model_fallback": false,
+        "fields_ok": {
+          "need": true,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": true,
+          "company": true,
+          "location": true,
+          "contact": true
+        },
+        "duplicate_ok": null,
+        "seconds": 11.504881200002274,
+        "reason": "4/9 need +4"
+      },
+      {
+        "case": "case-7",
+        "expected": "Warm",
+        "actual": "Warm",
+        "route": "followed",
+        "route_ok": true,
+        "extracted": {
+          "need": "portal",
+          "budget": "$6000",
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer7@example.test"
+        },
+        "expected_fields": {
+          "need": "portal",
+          "budget": "$6000",
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer7@example.test"
+        },
+        "model_fallback": false,
+        "fields_ok": {
+          "need": true,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": true,
+          "company": true,
+          "location": true,
+          "contact": true
+        },
+        "duplicate_ok": null,
+        "seconds": 11.465975899998739,
+        "reason": "6/9 need +4, budget +2"
+      },
+      {
+        "case": "case-8",
+        "expected": "Warm",
+        "actual": "Warm",
+        "route": "followed",
+        "route_ok": true,
+        "extracted": {
+          "need": "website",
+          "budget": null,
+          "timeline": "next quarter",
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer8@example.test"
+        },
+        "expected_fields": {
+          "need": "website",
+          "budget": null,
+          "timeline": "next quarter",
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer8@example.test"
+        },
+        "model_fallback": false,
+        "fields_ok": {
+          "need": true,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": true,
+          "company": true,
+          "location": true,
+          "contact": true
+        },
+        "duplicate_ok": null,
+        "seconds": 11.291672599996673,
+        "reason": "4/9 need +4"
+      },
+      {
+        "case": "case-9",
+        "expected": "Warm",
+        "actual": "Warm",
+        "route": "followed",
+        "route_ok": true,
+        "extracted": {
+          "need": "crm",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": "Founder",
+          "company": null,
+          "location": null,
+          "contact": "email:buyer9@example.test"
+        },
+        "expected_fields": {
+          "need": "crm",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": "founder",
+          "company": null,
+          "location": null,
+          "contact": "email:buyer9@example.test"
+        },
+        "model_fallback": false,
+        "fields_ok": {
+          "need": true,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": true,
+          "company": true,
+          "location": true,
+          "contact": true
+        },
+        "duplicate_ok": null,
+        "seconds": 5.512911300000269,
+        "reason": "5/9 need +4, decision_maker +1"
+      },
+      {
+        "case": "case-10",
+        "expected": "Warm",
+        "actual": "Hot",
+        "route": "booking",
+        "route_ok": false,
+        "extracted": {
+          "need": "integration",
+          "budget": "pending",
+          "timeline": "this month",
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer10@example.test"
+        },
+        "expected_fields": {
+          "need": "integration",
+          "budget": null,
+          "timeline": "this month",
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer10@example.test"
+        },
+        "model_fallback": false,
+        "fields_ok": {
+          "need": true,
+          "budget": false,
+          "timeline": true,
+          "decision_maker": true,
+          "company": true,
+          "location": true,
+          "contact": true
+        },
+        "duplicate_ok": null,
+        "seconds": 5.712273699999059,
+        "reason": "8/9 need +4, budget +2, timeline +2"
+      },
+      {
+        "case": "case-11",
+        "expected": "Cold",
+        "actual": "Cold",
+        "route": "parked",
+        "route_ok": true,
+        "extracted": {
+          "need": "website ideas",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer11@example.test"
+        },
+        "expected_fields": {
+          "need": "website",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer11@example.test"
+        },
+        "model_fallback": false,
+        "fields_ok": {
+          "need": false,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": true,
+          "company": true,
+          "location": true,
+          "contact": true
+        },
+        "duplicate_ok": null,
+        "seconds": 5.77379959999962,
+        "reason": "Explicit low buying intent"
+      },
+      {
+        "case": "case-12",
+        "expected": "Cold",
+        "actual": "Cold",
+        "route": "parked",
+        "route_ok": true,
+        "extracted": {
+          "need": "automation",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer12@example.test"
+        },
+        "expected_fields": {
+          "need": "automation",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer12@example.test"
+        },
+        "model_fallback": false,
+        "fields_ok": {
+          "need": true,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": true,
+          "company": true,
+          "location": true,
+          "contact": true
+        },
+        "duplicate_ok": null,
+        "seconds": 5.838365899999189,
+        "reason": "Explicit low buying intent"
+      },
+      {
+        "case": "case-13",
+        "expected": "Cold",
+        "actual": "Cold",
+        "route": "parked",
+        "route_ok": true,
+        "extracted": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer13@example.test"
+        },
+        "expected_fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer13@example.test"
+        },
+        "model_fallback": false,
+        "fields_ok": {
+          "need": true,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": true,
+          "company": true,
+          "location": true,
+          "contact": true
+        },
+        "duplicate_ok": null,
+        "seconds": 5.990966899997147,
+        "reason": "Explicit low buying intent"
+      },
+      {
+        "case": "case-14",
+        "expected": "Cold",
+        "actual": "Cold",
+        "route": "parked",
+        "route_ok": true,
+        "extracted": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer14@example.test"
+        },
+        "expected_fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer14@example.test"
+        },
+        "model_fallback": false,
+        "fields_ok": {
+          "need": true,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": true,
+          "company": true,
+          "location": true,
+          "contact": true
+        },
+        "duplicate_ok": null,
+        "seconds": 5.1918404000025475,
+        "reason": "Explicit low buying intent"
+      },
+      {
+        "case": "case-15",
+        "expected": "Cold",
+        "actual": "Cold",
+        "route": "parked",
+        "route_ok": true,
+        "extracted": {
+          "need": "School project on art history",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer15@example.test"
+        },
+        "expected_fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer15@example.test"
+        },
+        "model_fallback": false,
+        "fields_ok": {
+          "need": false,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": true,
+          "company": true,
+          "location": true,
+          "contact": true
+        },
+        "duplicate_ok": null,
+        "seconds": 5.8775894999998854,
+        "reason": "Explicit low buying intent"
+      },
+      {
+        "case": "case-16",
+        "expected": "Cold",
+        "actual": "Cold",
+        "route": "review",
+        "route_ok": true,
+        "extracted": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null
+        },
+        "expected_fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null
+        },
+        "model_fallback": false,
+        "fields_ok": {
+          "need": true,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": true,
+          "company": true,
+          "location": true,
+          "contact": true
+        },
+        "duplicate_ok": null,
+        "seconds": 5.221651300002122,
+        "reason": "0/9 "
+      },
+      {
+        "case": "case-17",
+        "expected": "Cold",
+        "actual": "Cold",
+        "route": "review",
+        "route_ok": true,
+        "extracted": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null
+        },
+        "expected_fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null
+        },
+        "model_fallback": false,
+        "fields_ok": {
+          "need": true,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": true,
+          "company": true,
+          "location": true,
+          "contact": true
+        },
+        "duplicate_ok": null,
+        "seconds": 5.25049289999879,
+        "reason": "0/9 "
+      },
+      {
+        "case": "case-18",
+        "expected": "Cold",
+        "actual": "Cold",
+        "route": "review",
+        "route_ok": true,
+        "extracted": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "Call me please"
+        },
+        "expected_fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null
+        },
+        "model_fallback": false,
+        "fields_ok": {
+          "need": true,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": true,
+          "company": true,
+          "location": true,
+          "contact": false
+        },
+        "duplicate_ok": null,
+        "seconds": 5.7385500999989745,
+        "reason": "0/9 "
+      },
+      {
+        "case": "case-19",
+        "expected": "Cold",
+        "actual": "Cold",
+        "route": "review",
+        "route_ok": true,
+        "extracted": {
+          "need": "something for our team",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null
+        },
+        "expected_fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null
+        },
+        "model_fallback": false,
+        "fields_ok": {
+          "need": false,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": true,
+          "company": true,
+          "location": true,
+          "contact": true
+        },
+        "duplicate_ok": null,
+        "seconds": 5.784595599998283,
+        "reason": "0/9 "
+      },
+      {
+        "case": "case-20",
+        "expected": "Cold",
+        "actual": "Cold",
+        "route": "review",
+        "route_ok": true,
+        "extracted": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null
+        },
+        "expected_fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null
+        },
+        "model_fallback": false,
+        "fields_ok": {
+          "need": true,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": true,
+          "company": true,
+          "location": true,
+          "contact": true
+        },
+        "duplicate_ok": null,
+        "seconds": 5.115583400001924,
+        "reason": "0/9 "
+      },
+      {
+        "case": "case-21",
+        "expected": "Warm",
+        "actual": "Warm",
+        "route": "followed",
+        "route_ok": true,
+        "extracted": {
+          "need": "crm",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer21@example.test"
+        },
+        "expected_fields": {
+          "need": "crm",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer21@example.test"
+        },
+        "model_fallback": false,
+        "fields_ok": {
+          "need": true,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": true,
+          "company": true,
+          "location": true,
+          "contact": true
+        },
+        "duplicate_ok": true,
+        "seconds": 5.413754999997764,
+        "reason": "4/9 need +4"
+      },
+      {
+        "case": "case-22",
+        "expected": "Warm",
+        "actual": "Warm",
+        "route": "followed",
+        "route_ok": true,
+        "extracted": {
+          "need": "portal for orders",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer22@example.test"
+        },
+        "expected_fields": {
+          "need": "portal",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer22@example.test"
+        },
+        "model_fallback": false,
+        "fields_ok": {
+          "need": false,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": true,
+          "company": true,
+          "location": true,
+          "contact": true
+        },
+        "duplicate_ok": true,
+        "seconds": 5.508277199998702,
+        "reason": "4/9 need +4"
+      },
+      {
+        "case": "case-23",
+        "expected": "Warm",
+        "actual": "Warm",
+        "route": "followed",
+        "route_ok": true,
+        "extracted": {
+          "need": "build a chatbot",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer23@example.test"
+        },
+        "expected_fields": {
+          "need": "chatbot",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer23@example.test"
+        },
+        "model_fallback": false,
+        "fields_ok": {
+          "need": false,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": true,
+          "company": true,
+          "location": true,
+          "contact": true
+        },
+        "duplicate_ok": true,
+        "seconds": 5.549872999999934,
+        "reason": "4/9 need +4"
+      },
+      {
+        "case": "case-24",
+        "expected": "Cold",
+        "actual": "Cold",
+        "route": "review",
+        "route_ok": true,
+        "extracted": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer24@example.test"
+        },
+        "expected_fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer24@example.test"
+        },
+        "model_fallback": false,
+        "fields_ok": {
+          "need": true,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": true,
+          "company": true,
+          "location": true,
+          "contact": true
+        },
+        "duplicate_ok": null,
+        "seconds": 5.334872900002665,
+        "reason": "0/9 "
+      },
+      {
+        "case": "case-25",
+        "expected": "Cold",
+        "actual": "Cold",
+        "route": "review",
+        "route_ok": true,
+        "extracted": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer25@example.test"
+        },
+        "expected_fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer25@example.test"
+        },
+        "model_fallback": false,
+        "fields_ok": {
+          "need": true,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": true,
+          "company": true,
+          "location": true,
+          "contact": true
+        },
+        "duplicate_ok": null,
+        "seconds": 5.244211799999903,
+        "reason": "0/9 "
+      },
+      {
+        "case": "case-26",
+        "expected": "Cold",
+        "actual": "Cold",
+        "route": "review",
+        "route_ok": true,
+        "extracted": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null
+        },
+        "expected_fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null
+        },
+        "model_fallback": false,
+        "fields_ok": {
+          "need": true,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": true,
+          "company": true,
+          "location": true,
+          "contact": true
+        },
+        "duplicate_ok": null,
+        "seconds": 0.00023370000053546391,
+        "reason": "Conservative intake default"
+      },
+      {
+        "case": "case-27",
+        "expected": "Cold",
+        "actual": "Cold",
+        "route": "opted-out",
+        "route_ok": true,
+        "extracted": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null
+        },
+        "expected_fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null
+        },
+        "model_fallback": false,
+        "fields_ok": {
+          "need": true,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": true,
+          "company": true,
+          "location": true,
+          "contact": true
+        },
+        "duplicate_ok": null,
+        "seconds": 0.00014400000145542435,
+        "reason": "Conservative intake default"
+      },
+      {
+        "case": "case-28",
+        "expected": "Hot",
+        "actual": "Hot",
+        "route": "booking",
+        "route_ok": true,
+        "extracted": {
+          "need": "website",
+          "budget": "$5000",
+          "timeline": "next week",
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer28@example.test"
+        },
+        "expected_fields": {
+          "need": "website",
+          "budget": "$5000",
+          "timeline": "next week",
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer28@example.test"
+        },
+        "model_fallback": false,
+        "fields_ok": {
+          "need": true,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": true,
+          "company": true,
+          "location": true,
+          "contact": true
+        },
+        "duplicate_ok": null,
+        "seconds": 8.334695300000021,
+        "reason": "8/9 need +4, budget +2, timeline +2"
+      },
+      {
+        "case": "case-29",
+        "expected": "Warm",
+        "actual": "Warm",
+        "route": "followed",
+        "route_ok": true,
+        "extracted": {
+          "need": "plz crm banado",
+          "budget": null,
+          "timeline": "baad mein",
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer29@example.test"
+        },
+        "expected_fields": {
+          "need": "crm",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer29@example.test"
+        },
+        "model_fallback": false,
+        "fields_ok": {
+          "need": false,
+          "budget": true,
+          "timeline": false,
+          "decision_maker": true,
+          "company": true,
+          "location": true,
+          "contact": true
+        },
+        "duplicate_ok": null,
+        "seconds": 8.207011900001817,
+        "reason": "4/9 need +4"
+      },
+      {
+        "case": "case-30",
+        "expected": "Warm",
+        "actual": "Warm",
+        "route": "followed",
+        "route_ok": true,
+        "extracted": {
+          "need": "dashboard for operations",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer30@example.test"
+        },
+        "expected_fields": {
+          "need": "dashboard",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": "email:buyer30@example.test"
+        },
+        "model_fallback": false,
+        "fields_ok": {
+          "need": false,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": true,
+          "company": true,
+          "location": true,
+          "contact": true
+        },
+        "duplicate_ok": null,
+        "seconds": 5.930420600001526,
+        "reason": "4/9 need +4"
+      }
+    ]
+  }
+]
