@@ -369,6 +369,20 @@ def ingest(c, e, version="v2"):
                     "INSERT INTO errors(event,stage,detail,at) VALUES(?,?,?,?)",
                     (key, "model", "retry budget exhausted", now),
                 )
+            if f.get("need") and not f.get("timeline"):
+                # Recover an explicit deadline directly attached to the project.
+                for clause in re.split(r"[.!?;\n]", clean):
+                    if re.search(r"\b(not|no|maybe|if|invoice|payment|paid|previous|completed)\b", clause, re.I):
+                        continue
+                    deadline = re.search(
+                        r"\b" + re.escape(f["need"].strip()) +
+                        r"\s+(?:by\s+)?(this month|next week|within \d{1,2} days)\b",
+                        clause, re.I,
+                    )
+                    if deadline:
+                        f["timeline"] = deadline[1]
+                        log("timeline-evidence", deadline[1])
+                        break
             old = json.loads(row["fields"] or "{}")
             f = {k: v or old.get(k) for k, v in f.items()}
             f["contact"] = f["contact"] or next(iter(ids), None)

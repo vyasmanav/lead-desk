@@ -2,15 +2,15 @@
   {
     "prompt": "v1",
     "model": "qwen2.5vl:7b",
-    "score_accuracy": 0.9666666666666667,
-    "hot_recall": 0.8333333333333334,
-    "routing": 0.9333333333333333,
+    "score_accuracy": 1.0,
+    "hot_recall": 1.0,
+    "routing": 0.9666666666666667,
     "duplicates": 1.0,
-    "field_accuracy": 0.8952380952380953,
+    "field_accuracy": 0.9,
     "matrix": {
       "Hot": {
-        "Hot": 5,
-        "Warm": 1,
+        "Hot": 6,
+        "Warm": 0,
         "Cold": 0
       },
       "Warm": {
@@ -26,17 +26,29 @@
     },
     "precision": {
       "Hot": 1.0,
-      "Warm": 0.9090909090909091,
+      "Warm": 1.0,
       "Cold": 1.0
     },
     "recall": {
-      "Hot": 0.8333333333333334,
+      "Hot": 1.0,
       "Warm": 1.0,
       "Cold": 1.0
     },
     "changes": [
       {
         "case": "case-2",
+        "before": [
+          "Warm",
+          "followed"
+        ],
+        "after": [
+          "Hot",
+          "booking"
+        ],
+        "reason": "8/9 need +4, budget +2, timeline +2"
+      },
+      {
+        "case": "case-5",
         "before": [
           "Warm",
           "followed"
@@ -64,15 +76,15 @@
   {
     "prompt": "v2",
     "model": "qwen2.5vl:7b",
-    "score_accuracy": 0.9666666666666667,
-    "hot_recall": 0.8333333333333334,
-    "routing": 0.9666666666666667,
+    "score_accuracy": 1.0,
+    "hot_recall": 1.0,
+    "routing": 1.0,
     "duplicates": 1.0,
-    "field_accuracy": 0.9333333333333333,
+    "field_accuracy": 0.9380952380952381,
     "matrix": {
       "Hot": {
-        "Hot": 5,
-        "Warm": 1,
+        "Hot": 6,
+        "Warm": 0,
         "Cold": 0
       },
       "Warm": {
@@ -88,17 +100,29 @@
     },
     "precision": {
       "Hot": 1.0,
-      "Warm": 0.9090909090909091,
+      "Warm": 1.0,
       "Cold": 1.0
     },
     "recall": {
-      "Hot": 0.8333333333333334,
+      "Hot": 1.0,
       "Warm": 1.0,
       "Cold": 1.0
     },
     "changes": [
       {
         "case": "case-2",
+        "before": [
+          "Warm",
+          "followed"
+        ],
+        "after": [
+          "Hot",
+          "booking"
+        ],
+        "reason": "8/9 need +4, budget +2, timeline +2"
+      },
+      {
+        "case": "case-5",
         "before": [
           "Warm",
           "followed"

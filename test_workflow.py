@@ -119,6 +119,21 @@ class WorkflowTest(unittest.TestCase):
         fields.update(budget="$4000", timeline="20 days")
         self.assertEqual(grade(fields, "Need CRM in 20 days with $4000")[0], "Hot")
 
+    def test_omitted_project_deadline(self):
+        for i, (message, expected) in enumerate([
+            ("We need a portal next week.", "Hot"),
+            ("We need a portal. Invoice due next week.", "Warm"),
+            ("We do not need a portal next week.", "Warm"),
+        ]):
+            event = copy.deepcopy(self.event)
+            event["event_id"] = str(i)
+            event["payload"].update(email=f"test{i}@example.test", message=message)
+            fields = dict.fromkeys(FIELDS)
+            fields.update(need="portal", budget="$8000")
+            with patch("desk.extract", return_value=(fields, 0, 0)):
+                lead = process(self.c, event)
+            self.assertEqual(self.c.execute("SELECT score FROM leads WHERE id=?", (lead,)).fetchone()[0], expected)
+
     def test_duplicate_channel_message(self):
         self.go("first", "Need a crm")
         other = {

@@ -4,15 +4,17 @@ The live comparison in report.md records two calls to the full evaluation harnes
 
 |Prompt|Score accuracy|Hot recall|Routing|Duplicate handling|
 |---|---:|---:|---:|---:|
-|v1|96.7%|83.3%|93.3%|100.0%|
-|v2|96.7%|83.3%|96.7%|100.0%|
+|v1|100.0%|100.0%|96.7%|100.0%|
+|v2|100.0%|100.0%|100.0%|100.0%|
 
 ## v1
 
 - case-2 changed from Warm / followed to Hot / booking. Evidence: 8/9 need +4, budget +2, timeline +2.
+- case-5 changed from Warm / followed to Hot / booking. Evidence: 8/9 need +4, budget +2, timeline +2.
 - case-10 changed from Hot / booking to Warm / followed. Evidence: 6/9 need +4, timeline +2.
 
 ## v2
 
 - case-2 changed from Warm / followed to Hot / booking. Evidence: 8/9 need +4, budget +2, timeline +2.
+- case-5 changed from Warm / followed to Hot / booking. Evidence: 8/9 need +4, budget +2, timeline +2.
 - case-10 changed from Hot / booking to Warm / followed. Evidence: 6/9 need +4, timeline +2.
